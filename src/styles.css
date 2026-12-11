@@ -68,3 +68,80 @@
 .beta-tester-row div{display:grid;gap:4px;min-width:0}
 .beta-tester-row b{overflow-wrap:anywhere}
 @media(max-width:650px){.beta-feedback-form .primary{width:100%}.beta-feedback-top{display:grid;gap:4px}.beta-tester-row{align-items:flex-start}}
+
+
+/* Bahati Group unified corporate identity — navy, champagne gold, silver */
+:root{--bahati-navy:#0b2d5b;--bahati-deep:#061a3b;--bahati-gold:#d4af37;--bahati-gold-light:#f1dfaa;--bahati-silver:#c0c6d4;--bahati-ink:#172b46;--bahati-muted:#718096;--bahati-line:#e4e8ef;--bahati-paper:#f6f7fa}
+body{background:var(--bahati-paper);color:var(--bahati-ink)}
+.sidebar{background:linear-gradient(180deg,#061a3b 0%,#0b2d5b 100%);border-right:1px solid #d4af3730;box-shadow:8px 0 30px #061a3b0a}
+.brand{gap:12px;padding:4px 8px 34px;border-bottom:1px solid #ffffff18;margin-bottom:18px}
+.sidebar-logo{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 3px 8px #0005)}
+.brand-copy b,.brand-copy span,.brand-copy small{display:block}
+.brand-copy b{font-family:Georgia,serif;font-size:12px;letter-spacing:.14em;color:#f1dfaa}
+.brand-copy span{font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff;margin-top:5px}
+.brand-copy small{font-size:8px;letter-spacing:.17em;color:#b9c7d9;margin-top:3px}
+.sidebar nav{gap:5px}
+.sidebar nav button{border:1px solid transparent;transition:background .18s,border-color .18s,color .18s}
+.sidebar nav button.active{background:linear-gradient(100deg,#d4af3730,#d4af3710);border-color:#d4af3760;color:#fff;box-shadow:inset 3px 0 0 var(--bahati-gold)}
+.sidebar nav button:hover{background:#ffffff12;color:#fff}
+.main{max-width:1540px;padding:34px 42px}
+.main header{padding-bottom:18px;border-bottom:1px solid var(--bahati-line)}
+.main h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.025em;color:var(--bahati-deep)}
+.eyebrow{color:#987622;letter-spacing:.19em}
+.welcome{position:relative;background:radial-gradient(circle at 85% 25%,#244b78 0%,transparent 32%),linear-gradient(115deg,#061a3b 0%,#0b2d5b 62%,#143c69 100%);border:1px solid #d4af3780;border-radius:17px;box-shadow:0 16px 38px #071b431c;padding:36px 40px}
+.welcome:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--bahati-gold),#f6e5ad,var(--bahati-gold),transparent)}
+.welcome h2{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:500;letter-spacing:.005em}
+.welcome-symbol{background:#ffffff0b;border:1px solid #d4af3770;color:#f1dfaa;box-shadow:0 0 0 8px #ffffff08}
+.welcome-symbol img{width:112px;height:100px;object-fit:contain;filter:drop-shadow(0 4px 8px #0005)}
+.metric,.panel{border-color:var(--bahati-line);box-shadow:0 5px 20px #0b2d5b08;border-radius:14px}
+.metric{border-top:2px solid #d4af37}
+.metric strong,.section-tile strong{color:var(--bahati-deep)}
+.panel h3{color:var(--bahati-deep);letter-spacing:-.01em}
+.section-tile{background:linear-gradient(145deg,#fff,#f8f9fb);border-color:#e6e8ed;transition:transform .18s,border-color .18s,box-shadow .18s}
+.section-tile:hover{transform:translateY(-2px);border-color:#d4af37;box-shadow:0 8px 20px #0b2d5b10}
+.primary{background:linear-gradient(105deg,#0b2d5b,#174879);border:1px solid #d4af3770;box-shadow:0 4px 10px #0b2d5b18}
+.primary:hover{background:linear-gradient(105deg,#123d70,#1d5689)}
+.secondary{background:#f4f1e8;color:#17375d;border:1px solid #e8ddb9}
+.secondary:hover{background:#eee5cc}
+.icon-btn,.record-actions button,.close{border-color:#e0e5ec}
+.notice{background:#f8f2df;color:#654d12;border:1px solid #eadcae}
+.auth-shell{background:radial-gradient(circle at 80% 10%,#244b7820,transparent 28%),linear-gradient(145deg,#f8f9fb,#edf1f6)}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:6px}
+.auth-brand img{width:88px;height:76px;object-fit:contain}
+.auth-brand div{text-align:left}
+.auth-brand span,.auth-brand strong,.auth-brand small{display:block}
+.auth-brand span{font-family:Georgia,serif;font-size:11px;letter-spacing:.18em;color:#a27c23}
+.auth-brand strong{font-family:Georgia,serif;font-size:20px;letter-spacing:.06em;color:#0b2d5b;margin-top:5px}
+.auth-brand small{font-size:9px;letter-spacing:.2em;color:#62738b;margin-top:4px}
+.auth-tagline{font-size:9px;letter-spacing:.28em;color:#9a792b;margin:4px 0 18px}
+.auth-shell h1{font-family:Georgia,serif;color:#0b2d5b;font-weight:600}
+.auth-card,.setup-card{border:1px solid #e1d5b2;box-shadow:0 18px 48px #071b4312;border-radius:17px}
+.auth-card h2,.setup-card h2{font-family:Georgia,serif;color:#0b2d5b}
+.auth-card .primary{background:linear-gradient(105deg,#0b2d5b,#174879)}
+.link-btn{color:#9a792b}
+.finance-card{background:linear-gradient(145deg,#fff,#fafbfd);border-color:#e5e8ed}
+.fund-progress div{background:linear-gradient(90deg,#0b2d5b,#d4af37)}
+.referral-points>div{background:#f9f8f3;border-color:#e9dfc3}
+.referral-points strong{color:#0b2d5b}
+.referral-share{background:#fafbfd;border-color:#e5e8ed}
+.beta-admin-note{background:#f8f5eb;color:#71591d}
+.beta-total,.fund-meta b{color:#9a792b}
+footer{border-top:1px solid var(--bahati-line);margin-top:24px;padding-top:18px;letter-spacing:.04em}
+footer strong{color:#0b2d5b;letter-spacing:.12em}
+@media(max-width:900px){.main{padding:24px}}
+@media(max-width:650px){
+ .sidebar{background:linear-gradient(180deg,#061a3b,#0b2d5b);padding:12px 10px 9px}
+ .brand{padding:2px 4px 10px;margin-bottom:9px}
+ .sidebar-logo{width:39px;height:39px}
+ .brand-copy b{font-size:10px}
+ .brand-copy span{font-size:9px}
+ .brand-copy small{font-size:7px}
+ .sidebar nav button.active{box-shadow:inset 0 -2px 0 var(--bahati-gold)}
+ .main{padding:16px 12px}
+ .welcome{padding:23px 20px}
+ .welcome h2{font-size:23px}
+ .welcome-symbol{width:76px;height:76px}
+ .welcome-symbol img{width:65px;height:60px}
+ .auth-brand img{width:68px;height:62px}
+ .auth-brand strong{font-size:17px}
+}
