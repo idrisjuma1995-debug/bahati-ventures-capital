@@ -11,6 +11,8 @@ export default function ReferralModule({ supabase, session, setNotice }) {
     ? `${window.location.origin}/?ref=${encodeURIComponent(profile.referral_code)}`
     : "";
 
+  const invitationText = "You're invited to the private beta of Bahati Ventures Capital & Strategy, part of Bahati Group.\n\nTrack your investments, bank accounts and savings goals in one place.\n\nJoin me using my personal invitation link:\n" + referralUrl + "\n\nAnchor. Scale. Build.";
+
   async function loadReferralData() {
     if (!session?.user?.id) return;
     setLoading(true);
@@ -61,6 +63,15 @@ export default function ReferralModule({ supabase, session, setNotice }) {
     }
   }
 
+  async function copyInvitation() {
+    try {
+      await navigator.clipboard.writeText(invitationText);
+      setNotice("Branded invitation copied. You can paste it into WhatsApp or another message.");
+    } catch {
+      setNotice("Copy was blocked by the browser. Copy the invitation text manually.");
+    }
+  }
+
   if (loading) return <section className="panel"><p className="empty">Loading referral details…</p></section>;
 
   return <section className="panel referral-panel">
@@ -74,12 +85,22 @@ export default function ReferralModule({ supabase, session, setNotice }) {
         <div><span>Invites linked</span><strong>{referrals.length}</strong></div>
         <div><span>Qualified referrals</span><strong>{referrals.filter(item => item.status === "qualified").length}</strong></div>
       </div>
+      <div className="referral-brand-card">
+        <div className="referral-brand-top"><span>BAHATI GROUP</span><b>PRIVATE BETA INVITATION</b></div>
+        <div className="referral-brand-name">BAHATI VENTURES</div>
+        <div className="referral-brand-sub">CAPITAL & STRATEGY</div>
+        <div className="referral-brand-rule"/>
+        <p>Track investments. Organise savings. Build with purpose.</p>
+        <strong>ANCHOR. SCALE. BUILD.</strong>
+        <small>YOUR INVITATION CODE · {profile.referral_code}</small>
+      </div>
       <div className="referral-share">
         <label>Your unique referral link</label>
         <input readOnly value={referralUrl}/>
         <div className="toolbar">
           <button className="primary" onClick={copyLink}><Copy size={16}/> Copy link</button>
-          <button className="secondary" onClick={() => window.open("https://wa.me/?text=" + encodeURIComponent("Join me in testing Bahati Ventures Capital & Strategy. Sign up using my referral link: " + referralUrl), "_blank", "noopener,noreferrer")}><Share2 size={16}/> Share on WhatsApp</button>
+          <button className="secondary" onClick={copyInvitation}><Copy size={16}/> Copy invitation</button>
+          <button className="secondary" onClick={() => window.open("https://wa.me/?text=" + encodeURIComponent(invitationText), "_blank", "noopener,noreferrer")}><Share2 size={16}/> Share on WhatsApp</button>
         </div>
       </div>
       <div className="referral-rules">
