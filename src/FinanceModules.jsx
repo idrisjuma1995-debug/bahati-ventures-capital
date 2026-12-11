@@ -21,9 +21,9 @@ export default function FinanceModules({ supabase, session, privacy, setNotice, 
     setLoading(true);
     const results = await Promise.all([
       supabase.from("bank_accounts").select("*").order("created_at", { ascending: false }),
-      supabase.from("bank_transactions").select("*").order("date", { ascending: false }),
+      supabase.from("bank_transactions").select("*").order("transaction_date", { ascending: false }),
       supabase.from("sinking_funds").select("*").order("created_at", { ascending: false }),
-      supabase.from("sinking_fund_transactions").select("*").order("date", { ascending: false })
+      supabase.from("sinking_fund_transactions").select("*").order("transaction_date", { ascending: false })
     ]);
     const error = results.find(result => result.error)?.error;
     if (error) setNotice(error.message);
@@ -91,8 +91,8 @@ export default function FinanceModules({ supabase, session, privacy, setNotice, 
     setSaving(true);
     const isBank = transactionForm.module === "bank";
     const payload = isBank
-      ? { user_id: session.user.id, account_id: transactionForm.parentId, transaction_type: transactionForm.transaction_type, amount: Number(transactionForm.amount), date: transactionForm.date, description: transactionForm.description || "" }
-      : { user_id: session.user.id, fund_id: transactionForm.parentId, transaction_type: transactionForm.transaction_type, amount: Number(transactionForm.amount), date: transactionForm.date, description: transactionForm.description || "" };
+      ? { user_id: session.user.id, account_id: transactionForm.parentId, transaction_type: transactionForm.transaction_type, amount: Number(transactionForm.amount), transaction_date: transactionForm.date, description: transactionForm.description || "" }
+      : { user_id: session.user.id, fund_id: transactionForm.parentId, transaction_type: transactionForm.transaction_type, amount: Number(transactionForm.amount), transaction_date: transactionForm.date, description: transactionForm.description || "" };
     const result = await supabase.from(isBank ? "bank_transactions" : "sinking_fund_transactions").insert(payload);
     if (result.error) setNotice(result.error.message);
     else { setNotice(isBank ? "Bank transaction saved." : "Sinking fund activity saved."); setTransactionForm(null); await loadAll(); }
@@ -128,7 +128,7 @@ export default function FinanceModules({ supabase, session, privacy, setNotice, 
         </div>)}</div>}
       {accounts.length > 0 && <div className="finance-history"><h4>Recent bank activity</h4>{bankTransactions.slice(0, 8).map(tx => {
         const account = accounts.find(item => item.id === tx.account_id);
-        return <div className="history-row" key={tx.id}><span>{tx.date} · {account?.account_name || "Account"}</span><b>{tx.transaction_type === "withdrawal" ? "−" : "+"}{hidden(money(tx.amount, account?.currency || "KES"))}</b></div>;
+        return <div className="history-row" key={tx.id}><span>{tx.transaction_date} · {account?.account_name || "Account"}</span><b>{tx.transaction_type === "withdrawal" ? "−" : "+"}{hidden(money(tx.amount, account?.currency || "KES"))}</b></div>;
       })}{bankTransactions.length === 0 && <p className="muted">Transactions you enter will appear here.</p>}</div>}
     </section>
 
@@ -156,7 +156,7 @@ export default function FinanceModules({ supabase, session, privacy, setNotice, 
         })}</div>}
       {funds.length > 0 && <div className="finance-history"><h4>Recent fund activity</h4>{fundTransactions.slice(0, 8).map(tx => {
         const fund = funds.find(item => item.id === tx.fund_id);
-        return <div className="history-row" key={tx.id}><span>{tx.date} · {fund?.name || "Sinking fund"} · {tx.transaction_type}</span><b>{tx.transaction_type === "withdrawal" ? "−" : "+"}{hidden(money(tx.amount, fund?.currency || "KES"))}</b></div>;
+        return <div className="history-row" key={tx.id}><span>{tx.transaction_date} · {fund?.name || "Sinking fund"} · {tx.transaction_type}</span><b>{tx.transaction_type === "withdrawal" ? "−" : "+"}{hidden(money(tx.amount, fund?.currency || "KES"))}</b></div>;
       })}{fundTransactions.length === 0 && <p className="muted">Contributions and withdrawals will appear here.</p>}</div>}
     </section>
 
