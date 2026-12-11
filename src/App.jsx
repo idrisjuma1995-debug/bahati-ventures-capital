@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";\nimport FinanceModules from "./FinanceModules.jsx";
+import React, { useEffect, useMemo, useState } from "react";
+import FinanceModules from "./FinanceModules.jsx";
 import { createClient } from "@supabase/supabase-js";
 import { BarChart3, BriefcaseBusiness, Building2, CircleDollarSign, Download, Eye, EyeOff, FileUp, LayoutDashboard, LogOut, Plus, Settings, Target, Trash2, Pencil, RefreshCw, ShieldCheck, Wallet, PiggyBank } from "lucide-react";
 
