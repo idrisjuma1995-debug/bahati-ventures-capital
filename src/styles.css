@@ -145,3 +145,18 @@ footer strong{color:#0b2d5b;letter-spacing:.12em}
  .auth-brand img{width:68px;height:62px}
  .auth-brand strong{font-size:17px}
 }
+
+
+/* Branded private-beta referral invitation */
+.referral-brand-card{position:relative;overflow:hidden;margin:18px 0;border:1px solid #d4af3780;border-radius:15px;padding:24px 26px;color:#fff;background:radial-gradient(circle at 90% 8%,#315783 0,transparent 34%),linear-gradient(120deg,#061a3b,#0b2d5b 68%,#153d68);box-shadow:0 12px 28px #061a3b18}
+.referral-brand-card:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#d4af37,#f5e6b7,#d4af37,transparent)}
+.referral-brand-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.referral-brand-top span{font-family:Georgia,serif;font-size:11px;letter-spacing:.2em;color:#f1dfaa}
+.referral-brand-top b{font-size:9px;letter-spacing:.13em;color:#c5d1e0;border:1px solid #ffffff35;padding:6px 9px;border-radius:99px}
+.referral-brand-name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,4vw,31px);letter-spacing:.12em;font-weight:700;margin-top:27px;color:#fff}
+.referral-brand-sub{font-size:10px;letter-spacing:.28em;color:#e4d7b1;margin-top:5px}
+.referral-brand-rule{height:1px;background:linear-gradient(90deg,#d4af37aa,#ffffff24,transparent);margin:18px 0}
+.referral-brand-card p{font-size:13px;color:#e0e8f1;margin:0 0 15px}
+.referral-brand-card>strong{font-size:10px;letter-spacing:.22em;color:#f1dfaa}
+.referral-brand-card>small{display:block;margin-top:20px;font-size:9px;letter-spacing:.12em;color:#c2cede}
+@media(max-width:650px){.referral-brand-card{padding:19px}.referral-brand-name{font-size:23px}.referral-brand-sub{font-size:9px}.referral-share .toolbar{display:grid}.referral-share .toolbar button{width:100%}}
