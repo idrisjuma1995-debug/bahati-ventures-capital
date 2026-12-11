@@ -90,9 +90,25 @@ export default function FinanceModules({ supabase, session, privacy, setNotice, 
     event.preventDefault();
     setSaving(true);
     const isBank = transactionForm.module === "bank";
+    const amount = Number(transactionForm.amount);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setNotice("Enter an amount greater than zero.");
+      setSaving(false);
+      return;
+    }
+    if (transactionForm.transaction_type === "withdrawal") {
+      const available = isBank
+        ? (accountBalances[transactionForm.parentId] || 0)
+        : (fundBalances[transactionForm.parentId] || 0);
+      if (amount > available) {
+        setNotice(`Insufficient recorded balance. Available: ${money(available)}.`);
+        setSaving(false);
+        return;
+      }
+    }
     const payload = isBank
-      ? { user_id: session.user.id, account_id: transactionForm.parentId, transaction_type: transactionForm.transaction_type, amount: Number(transactionForm.amount), transaction_date: transactionForm.date, description: transactionForm.description || "" }
-      : { user_id: session.user.id, fund_id: transactionForm.parentId, transaction_type: transactionForm.transaction_type, amount: Number(transactionForm.amount), transaction_date: transactionForm.date, description: transactionForm.description || "" };
+      ? { user_id: session.user.id, account_id: transactionForm.parentId, transaction_type: transactionForm.transaction_type, amount, transaction_date: transactionForm.date, description: transactionForm.description || "" }
+      : { user_id: session.user.id, fund_id: transactionForm.parentId, transaction_type: transactionForm.transaction_type, amount, transaction_date: transactionForm.date, description: transactionForm.description || "" };
     const result = await supabase.from(isBank ? "bank_transactions" : "sinking_fund_transactions").insert(payload);
     if (result.error) setNotice(result.error.message);
     else { setNotice(isBank ? "Bank transaction saved." : "Sinking fund activity saved."); setTransactionForm(null); await loadAll(); }
