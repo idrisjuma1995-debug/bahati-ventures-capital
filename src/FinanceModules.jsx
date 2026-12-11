@@ -5,7 +5,7 @@ const CURRENCIES = ["KES", "USD", "EUR", "GBP", "TZS", "UGX", "RWF"];
 const today = () => new Date().toISOString().slice(0, 10);
 const money = (value, currency = "KES") => `${currency} ${Number(value || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
 
-export default function FinanceModules({ supabase, session, privacy, setNotice }) {
+export default function FinanceModules({ supabase, session, privacy, setNotice, activeTab }) {
   const [accounts, setAccounts] = useState([]);
   const [bankTransactions, setBankTransactions] = useState([]);
   const [funds, setFunds] = useState([]);
