@@ -26,3 +26,19 @@
 .fund-meta b{color:#145a91}
 .finance-refresh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
 @media(max-width:650px){.finance-card{padding:12px}.finance-card-top{align-items:flex-start}.finance-card-top strong{font-size:12px}.finance-actions{gap:5px}.finance-actions .secondary{padding:7px 8px}.history-row{font-size:10px}}
+
+
+/* Private beta referrals */
+.referral-panel .panel-head h3{display:flex;align-items:center;gap:8px}
+.referral-points{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.referral-points>div{background:#f5f8fb;border:1px solid #e6ebf1;border-radius:10px;padding:14px}
+.referral-points span,.referral-points strong{display:block}
+.referral-points span{font-size:11px;color:#77869a}
+.referral-points strong{font-size:23px;color:#071b43;margin-top:6px}
+.referral-share{background:#f8fafc;border:1px solid #e6ebf1;border-radius:10px;padding:15px;display:grid;gap:10px}
+.referral-share label{font-size:12px;font-weight:700;color:#52677f}
+.referral-share input{width:100%;border:1px solid #dce3eb;border-radius:7px;padding:11px;background:#fff;color:#203750;font-size:12px}
+.referral-rules{margin-top:20px}
+.referral-rules h4{display:flex;align-items:center;gap:7px;margin:0 0 8px;color:#203750;font-size:13px}
+.referral-rules ul{padding-left:20px;color:#52677f;font-size:12px;line-height:1.8}
+@media(max-width:650px){.referral-points{grid-template-columns:1fr 1fr}.referral-points>div:last-child{grid-column:span 2}.referral-share .toolbar{display:grid}.referral-share .toolbar button{width:100%}}
