@@ -3,7 +3,7 @@ import FinanceModules from "./FinanceModules.jsx";
 import ReferralModule from "./ReferralModule.jsx";
 import BetaModule from "./BetaModule.jsx";
 import { createClient } from "@supabase/supabase-js";
-import { BarChart3, BriefcaseBusiness, Building2, CircleDollarSign, Download, Eye, EyeOff, FileUp, LayoutDashboard, LogOut, Plus, Settings, Target, Trash2, Pencil, RefreshCw, ShieldCheck, Wallet, PiggyBank, Gift, MessageSquare, ShieldCheck } from "lucide-react";
+import { BarChart3, BriefcaseBusiness, Building2, CircleDollarSign, Download, Eye, EyeOff, FileUp, LayoutDashboard, LogOut, Plus, Settings, Target, Trash2, Pencil, RefreshCw, ShieldCheck, Wallet, PiggyBank, Gift, MessageSquare } from "lucide-react";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
