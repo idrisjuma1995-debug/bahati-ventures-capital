@@ -109,7 +109,7 @@ export default function FinanceModules({ supabase, session, privacy, setNotice, 
   const hidden = value => privacy ? "••••••" : value;
 
   return <div className="finance-modules">
-    <section className="panel">
+    {activeTab === "bank_accounts" && <section className="panel">
       <div className="panel-head">
         <div><h3><Wallet size={18} /> Bank accounts</h3><p className="muted">Track balances and manually record deposits, withdrawals and adjustments.</p></div>
         <button className="primary compact" onClick={() => setAccountForm({ institution: "", account_name: "", currency: "KES", opening_balance: "0", notes: "" })}><Plus size={16}/> Add account</button>
@@ -130,9 +130,9 @@ export default function FinanceModules({ supabase, session, privacy, setNotice, 
         const account = accounts.find(item => item.id === tx.account_id);
         return <div className="history-row" key={tx.id}><span>{tx.transaction_date} · {account?.account_name || "Account"}</span><b>{tx.transaction_type === "withdrawal" ? "−" : "+"}{hidden(money(tx.amount, account?.currency || "KES"))}</b></div>;
       })}{bankTransactions.length === 0 && <p className="muted">Transactions you enter will appear here.</p>}</div>}
-    </section>
+    </section>}
 
-    <section className="panel">
+    {activeTab === "sinking_funds" && <section className="panel">
       <div className="panel-head">
         <div><h3><PiggyBank size={18}/> Sinking funds</h3><p className="muted">Set aside money for planned expenses and monitor progress.</p></div>
         <button className="primary compact" onClick={() => setFundForm({ name: "", purpose: "", currency: "KES", target_amount: "", target_date: "" })}><Plus size={16}/> Add fund</button>
@@ -158,7 +158,7 @@ export default function FinanceModules({ supabase, session, privacy, setNotice, 
         const fund = funds.find(item => item.id === tx.fund_id);
         return <div className="history-row" key={tx.id}><span>{tx.transaction_date} · {fund?.name || "Sinking fund"} · {tx.transaction_type}</span><b>{tx.transaction_type === "withdrawal" ? "−" : "+"}{hidden(money(tx.amount, fund?.currency || "KES"))}</b></div>;
       })}{fundTransactions.length === 0 && <p className="muted">Contributions and withdrawals will appear here.</p>}</div>}
-    </section>
+    </section>}
 
     <div className="finance-refresh"><button className="secondary" onClick={loadAll}><RefreshCw size={15}/> Refresh balances</button><span className="muted">Balances are calculated from the opening balance and your recorded activity.</span></div>
 
