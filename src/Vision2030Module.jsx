@@ -63,7 +63,7 @@ export default function Vision2030Module({supabase,session,privacy,setNotice}) {
   function change(key,value){setSettings(s=>({...s,[key]:value}));}
   const totals=useMemo(()=>{
     let cash=Number(settings.startingCash||0),nse=Number(settings.startingNse||0),interest=0,biz=Number(settings.lendingCapital||0),broker=Number(settings.nseReserve||0);
-    entries.forEach(r=>{
+    entries.slice().sort((a,b)=>String(a.data?.date||"").localeCompare(String(b.data?.date||""))).forEach(r=>{
       const d=r.data||{},v=Number(d.amount||0);
       if(d.kind==="cash_deposit")cash+=v;
       if(d.kind==="cash_withdrawal")cash-=v;
