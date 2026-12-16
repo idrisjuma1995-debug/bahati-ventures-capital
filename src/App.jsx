@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import FinanceModules from "./FinanceModules.jsx";
 import ReferralModule from "./ReferralModule.jsx";
-import BetaModule from "./BetaModule.jsx";\nimport Vision2030Module from "./Vision2030Module.jsx";
+import BetaModule from "./BetaModule.jsx";
+import Vision2030Module from "./Vision2030Module.jsx";
 import { createClient } from "@supabase/supabase-js";
 import { BarChart3, BriefcaseBusiness, Building2, CircleDollarSign, Download, Eye, EyeOff, FileUp, LayoutDashboard, LogOut, Plus, Settings, Target, Trash2, Pencil, RefreshCw, ShieldCheck, Wallet, PiggyBank, Gift, MessageSquare } from "lucide-react";
 
